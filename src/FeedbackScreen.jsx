@@ -201,7 +201,7 @@ export default function FeedbackScreen({ messages, scenario, onRetry, onNewScena
     const userContent = `Scenario: ${scenario.title}\nContext: ${scenario.ctx}\n\nTranscript:\n${transcriptText}`;
     const systemPrompt = scenario.voicemail ? VOICEMAIL_SCORE_SYSTEM : SCORE_SYSTEM;
     try {
-      let raw = await callClaude(systemPrompt, [{ role: 'user', content: userContent }], 8192);
+      let raw = await callClaude(systemPrompt, [{ role: 'user', content: userContent }], 32000);
       let parsed;
       try {
         parsed = extractJSON(raw);
@@ -210,7 +210,7 @@ export default function FeedbackScreen({ messages, scenario, onRetry, onNewScena
         console.error('Scoring response was not valid JSON, attempting repair:', raw);
         const repairSystem = 'You are a JSON repair tool. Return only valid JSON with no markdown, no explanation, no backticks.';
         const repairPrompt = `The following output contains invalid JSON. Fix it and return only the corrected JSON object:\n\n${raw}`;
-        const fixed = await callClaude(repairSystem, [{ role: 'user', content: repairPrompt }], 8192);
+        const fixed = await callClaude(repairSystem, [{ role: 'user', content: repairPrompt }], 32000);
         parsed = extractJSON(fixed);
       }
       setScoring(parsed);
