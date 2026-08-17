@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #ECE8DC;
+  color: #2B2438;
+}
+
+/* Shared header user chip */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+}
+
+.header-username {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(236, 232, 220, 0.75);
+}
+
+.header-switch-btn {
+  background: none;
+  border: none;
+  font-size: 0.75rem;
+  color: rgba(236, 232, 220, 0.45);
+  cursor: pointer;
+  padding: 0;
+  font-family: 'Inter', inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.header-switch-btn:hover {
+  color: rgba(236, 232, 220, 0.8);
+}

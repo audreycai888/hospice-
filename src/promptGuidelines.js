@@ -1,0 +1,2 @@
+export const EM_DASH_GUIDELINE =
+  `Do not overuse em dashes. Most sentences should use periods, commas, or simple conjunctions instead. An em dash should appear only when it's genuinely the clearest way to set off a specific interruption or aside — not as a default connector between clauses. If you notice you're about to use an em dash, first try rewriting the sentence with a period or comma instead, and only keep the dash if the rewrite genuinely loses something. Vary sentence structure naturally instead of relying on one punctuation habit throughout a response.`;
