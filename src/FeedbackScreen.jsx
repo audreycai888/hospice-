@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import './FeedbackScreen.css';
 import { EM_DASH_GUIDELINE } from './promptGuidelines';
 
-console.log('API KEY:', import.meta.env.VITE_ANTHROPIC_KEY);
 
 const MODEL = 'claude-sonnet-4-6';
 const API_URL = 'https://api.anthropic.com/v1/messages';
@@ -102,19 +101,13 @@ function formatTranscript(messages) {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function callClaude(system, messages, maxTokens = 1024, retriesLeft = 2) {
-  const res = await fetch(API_URL, {
+  const res = await fetch('/api/chat', {
     method: 'POST',
-    headers: {
-      'x-api-key': import.meta.env.VITE_ANTHROPIC_KEY,
-      'anthropic-version': '2023-06-01',
-      'content-type': 'application/json',
-      'anthropic-dangerous-direct-browser-access': 'true',
-    },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, system, messages }),
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ systemPrompt: system, messages, maxTokens }),
   });
   if (!res.ok) {
     const err = await res.text();
-    // Occasionally flags a benign response as a transient false positive — retry before surfacing.
     if (retriesLeft > 0 && err.includes('content filtering policy')) {
       await sleep(400);
       return callClaude(system, messages, maxTokens, retriesLeft - 1);
