@@ -3,7 +3,8 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { systemPrompt, messages } = req.body;
+  const { systemPrompt, messages, maxTokens } = req.body;
+  console.log('SERVER RECEIVED maxTokens:', maxTokens);
 
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
@@ -15,7 +16,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
-        max_tokens: 1024,
+        max_tokens: maxTokens || 1024,
         system: systemPrompt,
         messages,
       }),
