@@ -202,7 +202,8 @@ export default function FeedbackScreen({ messages, scenario, onRetry, onNewScena
     const systemPrompt = scenario.voicemail ? VOICEMAIL_SCORE_SYSTEM : SCORE_SYSTEM;
     try {
       let raw = await callClaude(systemPrompt, [{ role: 'user', content: userContent }], 32000);
-      console.log('RAW RESPONSE:', raw);
+      console.log('RAW LENGTH:', raw.length);
+console.log('RAW END:', raw.slice(-300));
       let parsed;
       try {
         parsed = extractJSON(raw);
