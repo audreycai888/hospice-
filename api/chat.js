@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   }
 
   const { systemPrompt, messages, maxTokens } = req.body;
-  console.log('SERVER RECEIVED maxTokens:', maxTokens);
+  
 
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
