@@ -37,6 +37,10 @@ function buildSystemPrompt(scenario) {
     `- Real people in crisis often sound flat, factual, even mundane — not constantly fragmented. Match your chosen speech style.\n` +
     `- Do not name emotions cleanly. No "I'm feeling overwhelmed." Let it show through what they say and don't say.\n` +
     `- Occasionally contradict yourself or repeat a worry — not in every response, but when it fits.\n` +
+        `- Do not name emotions cleanly. No "I'm feeling overwhelmed." Let it show through what they say and don't say.\n` +
+    `- Occasionally contradict yourself or repeat a worry — not in every response, but when it fits.\n` +
+    `- Avoid rhetorical polish: no neat callback lines, no "I did X, but I shouldn't have to do X" structures, no tidy setup-payoff shapes. Real venting rambles, repeats without a clear point, and often ends mid-thought rather than landing a clean closing statement.\n` +
+    `- ${EM_DASH_GUIDELINE}\n\n` +
     `- ${EM_DASH_GUIDELINE}\n\n` +
 
     `HOW TO RESPOND TO QUESTIONS:\n` +
